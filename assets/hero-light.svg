@@ -1,111 +1,373 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="248" viewBox="0 0 860 248" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">soulomoon — Compilers, Type Theory, and Language Tooling</title>
+  <desc id="hero-desc">Contributor to GHC and collaborator on Haskell Language Server. Bringing graphical polymorphism (MLF) from type theory to native code.</desc>
+
   <defs>
-    <!-- Soft atmospheric halo behind moon (subtle, painterly, not neon) -->
-    <radialGradient id="lunar-halo-light" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#b59b6a" stop-opacity="0.14"/>
-      <stop offset="58%" stop-color="#b59b6a" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#b59b6a" stop-opacity="0"/>
+    <!-- Soft radial lunar corona reaching exact 0.0 opacity well inside canvas bounds (zero edge clipping) -->
+    <radialGradient id="lunar-corona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9E8763" stop-opacity="0.10"/>
+      <stop offset="56%" stop-color="#9E8763" stop-opacity="0.038"/>
+      <stop offset="100%" stop-color="#9E8763" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Moon surface gradient for sculptural depth -->
-    <linearGradient id="moon-grad-light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1f2937" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#8c6b32" stop-opacity="0.88"/>
-    </linearGradient>
+    <!-- Unified 3D Chiaroscuro Lunar Sphere Gradient (silky natural penumbral terminator, zero harsh seam) -->
+    <radialGradient id="lunar-sphere" cx="18%" cy="24%" r="86%" fx="14%" fy="20%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="14%" stop-color="#EAE0CE"/>
+      <stop offset="26%" stop-color="#B39E82"/>
+      <stop offset="39%" stop-color="#4E535E"/>
+      <stop offset="53%" stop-color="#232933"/>
+      <stop offset="78%" stop-color="#1A1F27"/>
+      <stop offset="100%" stop-color="#14181F"/>
+    </radialGradient>
 
-    <!-- Mask to carve a razor-sharp geometric crescent moon -->
-    <mask id="crescent-mask-light">
-      <rect x="0" y="0" width="860" height="248" fill="white"/>
-      <circle cx="716" cy="106" r="36" fill="black"/>
+    <!-- Horizontal fade mask so sweeping ecliptic arcs dissolve organically with zero rectangular edge -->
+    <linearGradient id="horiz-fade" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="90%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="98.5%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ecliptic-mask">
+      <rect x="0" y="0" width="1200" height="400" fill="url(#horiz-fade)"/>
     </mask>
 
-    <!-- Horizontal fade rule -->
-    <linearGradient id="rule-fade-light" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8c6b32" stop-opacity="0.75"/>
-      <stop offset="35%" stop-color="#e2e6ec" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#e2e6ec" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="top-fade-light" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#e2e6ec" stop-opacity="0"/>
-      <stop offset="18%" stop-color="#e2e6ec" stop-opacity="0.9"/>
-      <stop offset="82%" stop-color="#e2e6ec" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#e2e6ec" stop-opacity="0"/>
-    </linearGradient>
+    <!-- Exact lunar sphere clip path -->
+    <clipPath id="lunar-disc-clip">
+      <circle cx="908" cy="182" r="113"/>
+    </clipPath>
   </defs>
 
-  <!-- Subtle editorial top & bottom hairlines (no box!) -->
-  <line x1="12" y1="8" x2="848" y2="8" stroke="url(#top-fade-light)" stroke-width="0.9"/>
-  <line x1="12" y1="240" x2="848" y2="240" stroke="url(#top-fade-light)" stroke-width="0.9"/>
+  <!-- ===================================================================== -->
+  <!-- I. CELESTIAL SELENOGRAPHY & MLF GRAPHICAL POLYMORPHISM PLATE          -->
+  <!-- ===================================================================== -->
 
-  <!-- RIGHT SIDE: Celestial Astrolabe × Mathematical Engraving -->
-  <g>
-    <!-- Soft lunar aura -->
-    <circle cx="696" cy="118" r="102" fill="url(#lunar-halo-light)"/>
+  <!-- Penumbral halo (strictly contained inside y=[6..358], x=[732..1084]) -->
+  <circle cx="908" cy="182" r="176" fill="url(#lunar-corona)"/>
 
-    <!-- Concentric celestial orbits -->
-    <circle cx="696" cy="118" r="88" stroke="#e3e7ee" stroke-width="0.9"/>
-    <circle cx="696" cy="118" r="68" stroke="#cfd5df" stroke-width="0.9" stroke-dasharray="2.5 5"/>
-    <ellipse cx="696" cy="118" rx="108" ry="38" transform="rotate(-21 696 118)" stroke="#cfd5df" stroke-width="0.85"/>
-    <ellipse cx="696" cy="118" rx="84" ry="23" transform="rotate(28 696 118)" stroke="#e3e7ee" stroke-width="0.85" stroke-dasharray="3 4"/>
+  <!-- Sweeping Great-Circle Ecliptic & Secondary Apse Arc -->
+  <g mask="url(#ecliptic-mask)">
+    <path d="M 560 344 Q 785 232 1176 126" fill="none" stroke="#6E798A" stroke-width="0.75" stroke-opacity="0.44"/>
+    <path d="M 595 362 Q 815 256 1180 162" fill="none" stroke="#8B6B43" stroke-width="0.55" stroke-opacity="0.26" stroke-dasharray="3 6"/>
 
-    <!-- Fine meridian crosshair lines -->
-    <line x1="696" y1="22" x2="696" y2="210" stroke="#e3e7ee" stroke-width="0.7"/>
-    <line x1="574" y1="118" x2="818" y2="118" stroke="#e3e7ee" stroke-width="0.7"/>
+    <!-- Ecliptic graduation ticks (Hevelius astronomical plate detail) -->
+    <line x1="696" y1="274" x2="699" y2="281" stroke="#6E798A" stroke-width="0.65" stroke-opacity="0.38"/>
+    <line x1="748" y1="249" x2="751" y2="256" stroke="#6E798A" stroke-width="0.65" stroke-opacity="0.44"/>
+    <line x1="1068" y1="152" x2="1070" y2="159" stroke="#6E798A" stroke-width="0.65" stroke-opacity="0.42"/>
+    <line x1="1122" y1="138" x2="1124" y2="145" stroke="#6E798A" stroke-width="0.65" stroke-opacity="0.35"/>
 
-    <!-- Subtle triangular geometric abstraction (type-graph chord inscribed in orbit) -->
-    <path d="M 696 50 L 634 150 L 758 150 Z" stroke="#b59b6a" stroke-width="0.75" stroke-opacity="0.55" fill="none"/>
-    <path d="M 634 150 Q 696 176 758 150" stroke="#8c6b32" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.7" fill="none"/>
+    <!-- Syzygy Phase Medallion I: Penumbral Entry (x=722, y=262) -->
+    <g transform="translate(722, 262)">
+      <circle cx="0" cy="0" r="6.2" fill="#ffffff" stroke="#6E798A" stroke-width="0.75" stroke-opacity="0.56"/>
+      <path d="M -1.8 -5.9 A 6.2 6.2 0 0 0 -1.8 5.9 A 4.3 6.0 0 0 1 -1.8 -5.9 Z" fill="#8B6B43" fill-opacity="0.65"/>
+    </g>
 
-    <!-- Crescent moon -->
-    <circle cx="696" cy="116" r="40" fill="url(#moon-grad-light)" mask="url(#crescent-mask-light)"/>
+    <!-- Syzygy Phase Medallion II: Waxing Abstraction (x=774, y=238) -->
+    <g transform="translate(774, 238)">
+      <circle cx="0" cy="0" r="8.8" fill="#ffffff" stroke="#8B6B43" stroke-width="0.8" stroke-opacity="0.65"/>
+      <path d="M 1.4 -8.6 A 8.8 8.8 0 1 0 1.4 8.6 A 5.3 8.6 0 1 1 1.4 -8.6 Z" fill="#8B6B43" fill-opacity="0.80"/>
+    </g>
 
-    <!-- Sculpted editorial Lambda glyph emerging gently inside the crescent shadow -->
-    <text x="714" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="35" font-weight="400" fill="#8c6b32" opacity="0.92">λ</text>
-
-    <!-- Orbital mathematical vertices (tiny engraved dots + symbols, zero boxes) -->
-    <circle cx="696" cy="50" r="2.5" fill="#8c6b32"/>
-    <text x="696" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#4b525e">∀</text>
-
-    <circle cx="634" cy="150" r="2.2" fill="#b59b6a"/>
-    <text x="622" y="160" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.5" fill="#4b525e">α</text>
-
-    <circle cx="758" cy="150" r="2.2" fill="#b59b6a"/>
-    <text x="770" y="160" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.5" fill="#4b525e">β</text>
-
-    <!-- Small satellite moon on outer orbit -->
-    <circle cx="784" cy="84" r="3.9" fill="#ffffff" stroke="#8c6b32" stroke-width="1.1"/>
-    <circle cx="604" cy="92" r="2.1" fill="#8c6b32" opacity="0.8"/>
-
-    <!-- Engraved 4-point starlight glints -->
-    <path d="M 756 44 L 757.5 49.2 L 762.8 50.8 L 757.5 52.3 L 756 57.5 L 754.5 52.3 L 749.2 50.8 L 754.5 49.2 Z" fill="#8c6b32" opacity="0.85"/>
-    <path d="M 602 168 L 603 171.3 L 606.3 172.3 L 603 173.3 L 602 176.5 L 601 173.3 L 597.8 172.3 L 601 171.3 Z" fill="#8c6b32" opacity="0.65"/>
-    <circle cx="802" cy="144" r="1.2" fill="#8c6b32" opacity="0.7"/>
-    <circle cx="628" cy="52" r="1.2" fill="#8c6b32" opacity="0.6"/>
-
-    <!-- Tiny astronomical plate caption cleanly below outer orbit -->
-    <text x="696" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" letter-spacing="2.2" fill="#7c838f">eMLF  →  xMLF  →  LLVM</text>
+    <!-- Syzygy Phase Medallion III: Reified Emergence (x=1140, y=135) -->
+    <g transform="translate(1140, 135)">
+      <circle cx="0" cy="0" r="5.0" fill="none" stroke="#8B6B43" stroke-width="0.8" stroke-opacity="0.58"/>
+      <circle cx="0" cy="0" r="1.4" fill="#8B6B43" fill-opacity="0.78"/>
+    </g>
   </g>
 
-  <!-- LEFT SIDE: Swiss Editorial Typography (zero boxes) -->
+  <!-- Concentric Brass Astrolabe Vernier Quadrant & Whisper-Thin Meridian Ring -->
+  <circle cx="908" cy="182" r="128" fill="none" stroke="#6E798A" stroke-width="0.5" stroke-opacity="0.20" stroke-dasharray="1.5 6"/>
   <g>
-    <!-- Small roman/mono plate index -->
-    <text x="24" y="42" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="2.4" fill="#8c6b32">NO. 01  ·  COMPILERS &amp; TYPE SYSTEMS</text>
-
-    <!-- Sculpted serif display wordmark -->
-    <text x="22" y="98" font-family="Georgia, 'Didot', 'Baskerville', 'Times New Roman', serif" font-size="52" font-weight="400" letter-spacing="-0.8" fill="#141619">soulomoon</text>
-
-    <!-- Delicate accent hairline -->
-    <line x1="24" y1="115" x2="360" y2="115" stroke="url(#rule-fade-light)" stroke-width="1"/>
-
-    <!-- Editorial two-line statement -->
-    <text x="24" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="400" fill="#4b525e">Pre-AI peer-reviewed craft across GHC &amp; Haskell Language Server.</text>
-    <text x="24" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="400" fill="#4b525e">Post-AI high-leverage engineering on self-hosting compilers.</text>
-
-    <!-- Clean typographic metrics line (no boxes, pure editorial rhythm) -->
-    <text x="24" y="196" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" letter-spacing="0.4" fill="#141619">GHC <tspan fill="#7c838f">11 commits</tspan><tspan fill="#8c6b32">   /   </tspan>HLS Collaborator <tspan fill="#7c838f">82 PRs</tspan><tspan fill="#8c6b32">   /   </tspan>mlf-lang/mlf</text>
-
-    <!-- Whisper-quiet italic serif signature quote -->
-    <text x="24" y="222" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.5" fill="#7c838f">“I might be dying, but I love the abstraction of the world.”</text>
+    <path d="M 812.88 267.65 A 128 128 0 0 1 860.05 63.32" fill="none" stroke="#8B6B43" stroke-width="0.7" stroke-opacity="0.46"/>
+    <line x1="816.22" y1="264.64" x2="811.39" y2="268.99" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.58"/>
+    <line x1="800.43" y1="246.64" x2="798.28" y2="247.92" stroke="#6E798A" stroke-width="0.55" stroke-opacity="0.34"/>
+    <line x1="791.95" y1="224.24" x2="785.84" y2="226.46" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.58"/>
+    <line x1="784.05" y1="201.63" x2="781.58" y2="202.02" stroke="#6E798A" stroke-width="0.55" stroke-opacity="0.34"/>
+    <line x1="784.58" y1="177.69" x2="778.08" y2="177.46" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.58"/>
+    <line x1="785.72" y1="153.77" x2="783.28" y2="153.21" stroke="#6E798A" stroke-width="0.55" stroke-opacity="0.34"/>
+    <line x1="795.18" y1="131.77" x2="789.24" y2="129.12" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.58"/>
+    <line x1="805.2" y1="110.02" x2="803.15" y2="108.58" stroke="#6E798A" stroke-width="0.55" stroke-opacity="0.34"/>
+    <line x1="822.21" y1="93.16" x2="817.69" y2="88.49" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.58"/>
+    <line x1="839.65" y1="76.75" x2="838.29" y2="74.65" stroke="#6E798A" stroke-width="0.55" stroke-opacity="0.34"/>
+    <line x1="861.74" y1="67.49" x2="859.3" y2="61.47" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.58"/>
   </g>
+
+  <!-- Monumental Chiaroscuro Moon -->
+  <g clip-path="url(#lunar-disc-clip)">
+    <!-- Silky 3D Chiaroscuro Lunar Sphere -->
+    <circle cx="908" cy="182" r="113" fill="url(#lunar-sphere)"/>
+
+    <!-- Copperplate Intaglio Hatching along the Lunar Terminator -->
+    <g>
+      <path d="M 833.39 97.71 Q 840.58 75.71 861.73 85.09" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.047" stroke-linecap="round"/>
+      <path d="M 825.56 105.8 Q 837.84 82.27 863.54 88.9" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.060" stroke-linecap="round"/>
+      <path d="M 819.87 112.94 Q 834.97 88.9 862.94 93.77" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.072" stroke-linecap="round"/>
+      <path d="M 815.43 119.53 Q 833.86 94.73 864.63 97.63" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.082" stroke-linecap="round"/>
+      <path d="M 811.85 125.73 Q 830.52 101.57 860.97 103.86" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.092" stroke-linecap="round"/>
+      <path d="M 808.92 131.64 Q 825.06 109.34 852.44 112.27" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.101" stroke-linecap="round"/>
+      <path d="M 806.51 137.33 Q 824.31 115.02 852.79 116.72" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.110" stroke-linecap="round"/>
+      <path d="M 804.52 142.82 Q 828.68 118.42 862.98 116.79" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.118" stroke-linecap="round"/>
+      <path d="M 841.92 126.17 Q 860.08 106.49 886.86 106.16" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.081" stroke-linecap="round"/>
+      <path d="M 802.89 148.15 Q 831.25 122.63 869.19 118.63" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.126" stroke-linecap="round"/>
+      <path d="M 801.58 153.35 Q 830.93 128.11 869.31 123.19" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.133" stroke-linecap="round"/>
+      <path d="M 800.55 158.41 Q 831.65 133.14 871.25 126.94" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.140" stroke-linecap="round"/>
+      <path d="M 842.69 139.65 Q 865.6 119.73 895.74 116.03" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.096" stroke-linecap="round"/>
+      <path d="M 799.77 163.37 Q 831.54 138.53 871.24 131.55" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.146" stroke-linecap="round"/>
+      <path d="M 799.23 168.22 Q 827.8 145.54 863.77 139.48" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.152" stroke-linecap="round"/>
+      <path d="M 798.9 172.97 Q 825.86 151.75 859.68 145.91" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.157" stroke-linecap="round"/>
+      <path d="M 844.57 152.64 Q 866.45 135.06 894.15 130.56" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.108" stroke-linecap="round"/>
+      <path d="M 798.76 177.64 Q 830.11 155.21 867.76 146.92" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.162" stroke-linecap="round"/>
+      <path d="M 798.82 182.23 Q 835.15 158.31 877.24 147.31" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.167" stroke-linecap="round"/>
+      <path d="M 799.05 186.73 Q 836.48 163.06 879.11 151.08" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.171" stroke-linecap="round"/>
+      <path d="M 847.32 165.24 Q 875.26 146.84 907.63 138.39" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.117" stroke-linecap="round"/>
+      <path d="M 799.44 191.16 Q 837.48 167.96 880.18 155.22" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.175" stroke-linecap="round"/>
+      <path d="M 800 195.52 Q 839.15 172.56 882.41 158.83" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.178" stroke-linecap="round"/>
+      <path d="M 800.72 199.81 Q 837.45 178.67 877.74 165.52" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.181" stroke-linecap="round"/>
+      <path d="M 850.8 177.51 Q 879.06 160.86 910.34 151" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.124" stroke-linecap="round"/>
+      <path d="M 801.58 204.03 Q 834.61 185.27 870.66 173.28" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.184" stroke-linecap="round"/>
+      <path d="M 802.6 208.19 Q 837.32 189.42 874.5 176.18" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.186" stroke-linecap="round"/>
+      <path d="M 803.75 212.29 Q 843.69 191.92 885.55 175.87" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.187" stroke-linecap="round"/>
+      <path d="M 854.93 189.5 Q 885.31 173.78 917.32 161.72" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.128" stroke-linecap="round"/>
+      <path d="M 805.05 216.32 Q 847.07 195.76 890.47 178.28" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.189" stroke-linecap="round"/>
+      <path d="M 806.49 220.29 Q 848.33 200.55 890.99 182.66" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.190" stroke-linecap="round"/>
+      <path d="M 808.06 224.19 Q 850.78 204.8 893.78 186.03" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.190" stroke-linecap="round"/>
+      <path d="M 859.67 201.22 Q 891.82 186.59 924.2 172.48" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.130" stroke-linecap="round"/>
+      <path d="M 809.77 228.04 Q 851.33 209.91 892.61 191.16" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.190" stroke-linecap="round"/>
+      <path d="M 811.62 231.82 Q 848.7 216.42 884.95 199.18" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.190" stroke-linecap="round"/>
+      <path d="M 813.61 235.55 Q 849.41 221.45 883.84 204.28" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.189" stroke-linecap="round"/>
+      <path d="M 865 212.66 Q 893.93 201.35 921.7 187.42" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.129" stroke-linecap="round"/>
+      <path d="M 815.74 239.21 Q 855.83 223.94 894 204.36" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.187" stroke-linecap="round"/>
+      <path d="M 818.01 242.8 Q 861.43 226.79 902.38 205.24" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.186" stroke-linecap="round"/>
+      <path d="M 820.42 246.34 Q 863.54 231.19 903.66 209.28" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.184" stroke-linecap="round"/>
+      <path d="M 870.94 223.85 Q 903.64 212.73 933.78 195.87" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.126" stroke-linecap="round"/>
+      <path d="M 822.98 249.81 Q 866.16 235.37 905.78 212.94" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.181" stroke-linecap="round"/>
+      <path d="M 825.69 253.21 Q 868.65 239.61 907.51 216.78" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.178" stroke-linecap="round"/>
+      <path d="M 828.55 256.54 Q 867.43 245.5 901.65 224" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.175" stroke-linecap="round"/>
+      <path d="M 877.51 234.74 Q 908.05 226.48 934.62 209.32" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.120" stroke-linecap="round"/>
+      <path d="M 831.58 259.8 Q 866.63 251.2 896.47 230.91" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.171" stroke-linecap="round"/>
+      <path d="M 834.77 262.99 Q 871.94 254.18 903.36 232.45" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.167" stroke-linecap="round"/>
+      <path d="M 838.15 266.1 Q 879.39 256.21 914.34 232.17" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.162" stroke-linecap="round"/>
+      <path d="M 884.78 245.33 Q 916.3 238.5 942.47 219.65" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.111" stroke-linecap="round"/>
+      <path d="M 841.7 269.12 Q 883.27 259.83 917.98 235.16" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.157" stroke-linecap="round"/>
+      <path d="M 845.46 272.06 Q 886.05 263.94 919.24 239.21" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.152" stroke-linecap="round"/>
+      <path d="M 849.43 274.9 Q 889.92 267.56 922.47 242.38" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.146" stroke-linecap="round"/>
+      <path d="M 892.87 255.56 Q 923.62 250.95 947.63 231.18" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.100" stroke-linecap="round"/>
+      <path d="M 853.63 277.63 Q 891.03 272.41 919.93 248.12" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.140" stroke-linecap="round"/>
+      <path d="M 858.09 280.26 Q 889.99 278.22 912.85 255.87" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.133" stroke-linecap="round"/>
+      <path d="M 862.82 282.76 Q 893.75 281.89 915.08 259.49" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.126" stroke-linecap="round"/>
+      <path d="M 901.96 265.33 Q 927.32 265.01 944.53 246.38" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.086" stroke-linecap="round"/>
+      <path d="M 867.87 285.12 Q 902.36 283.4 926.7 258.92" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.118" stroke-linecap="round"/>
+      <path d="M 873.29 287.32 Q 908.93 285.82 933.89 260.33" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.110" stroke-linecap="round"/>
+      <path d="M 879.13 289.32 Q 912.83 289.43 935.3 264.32" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.101" stroke-linecap="round"/>
+      <path d="M 912.45 274.49 Q 938.26 275.84 954.53 255.75" fill="none" stroke="#F7F1E3" stroke-width="0.45" stroke-opacity="0.069" stroke-linecap="round"/>
+      <path d="M 885.48 291.1 Q 917.98 292.48 938.7 267.41" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.092" stroke-linecap="round"/>
+      <path d="M 892.49 292.59 Q 922.35 295.89 939.88 271.49" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.082" stroke-linecap="round"/>
+      <path d="M 900.35 293.7 Q 923.52 300.71 933.82 278.8" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.072" stroke-linecap="round"/>
+      <path d="M 909.47 294.25 Q 927.41 304.32 931.93 284.25" fill="none" stroke="#343A46" stroke-width="0.62" stroke-opacity="0.060" stroke-linecap="round"/>
+      <path d="M 920.72 293.85 Q 938.6 304.69 942.51 284.15" fill="none" stroke="#343A46" stroke-width="0.42" stroke-opacity="0.047" stroke-linecap="round"/>
+    </g>
+
+    <!-- 17th-Century Selenographic Meridians & Parallels -->
+    <g>
+      <ellipse cx="908" cy="182" rx="39.55" ry="113" transform="rotate(-24.0 908 182)" fill="none" stroke="#D5C3A3" stroke-width="0.55" stroke-opacity="0.158" stroke-dasharray="2 4.5"/>
+      <ellipse cx="908" cy="182" rx="79.1" ry="113" transform="rotate(-24.0 908 182)" fill="none" stroke="#D5C3A3" stroke-width="0.55" stroke-opacity="0.121" stroke-dasharray="2 4.5"/>
+      <path d="M 795.08 177.85 Q 881.17 121.75 980.48 95.31" fill="none" stroke="#D5C3A3" stroke-width="0.55" stroke-opacity="0.114" stroke-dasharray="2.5 4.5"/>
+      <path d="M 804.77 227.96 Q 914.43 196.45 1011.23 136.04" fill="none" stroke="#D5C3A3" stroke-width="0.55" stroke-opacity="0.172" stroke-dasharray="2.5 4.5"/>
+      <path d="M 835.52 268.69 Q 934.83 242.25 1020.92 186.15" fill="none" stroke="#D5C3A3" stroke-width="0.55" stroke-opacity="0.114" stroke-dasharray="2.5 4.5"/>
+    </g>
+  </g>
+
+  <!-- Exact Flush Lunar Limb Rims: full earthshine circumference + sunlit upper-left crescent rim -->
+  <circle cx="908" cy="182" r="113" fill="none" stroke="#2B323E" stroke-width="0.85" stroke-opacity="0.58"/>
+  <path d="M 838.43 271.05 A 113 113 0 0 1 953.96 78.77" fill="none" stroke="#856C49" stroke-width="1.15" stroke-opacity="0.90" stroke-linecap="round"/>
+
+  <!-- MLF Graphical Type Constellation (∀(α ≥ ∀β. β → β) . α → α) -->
+  
+        <g>
+        <!-- Structural DAG edges (solid calligraphic geodesics: spine & principal graph sharing) -->
+        <path d="M 918 98 C 946 114, 964 130, 976 150" fill="none" stroke="#4C5666" stroke-width="1.0" stroke-opacity="0.84"/>
+        <path d="M 976 150 C 962 176, 945 198, 928 216" fill="none" stroke="#4C5666" stroke-width="1.0" stroke-opacity="0.86"/>
+        <path d="M 976 150 C 980 186, 956 208, 928 216" fill="none" stroke="#4C5666" stroke-width="0.88" stroke-opacity="0.64"/>
+        <path d="M 876 180 C 874 202, 878 225, 884 244" fill="none" stroke="#4C5666" stroke-width="0.95" stroke-opacity="0.82"/>
+        <path d="M 884 244 C 902 260, 924 266, 946 270" fill="none" stroke="#4C5666" stroke-width="0.92" stroke-opacity="0.82"/>
+        <path d="M 884 244 C 910 248, 930 256, 946 270" fill="none" stroke="#4C5666" stroke-width="0.85" stroke-opacity="0.58"/>
+        <!-- Reification trajectory emerging past the lunar limb along the ecliptic -->
+        <path d="M 976 150 C 1006 161, 1035 174, 1062 186" fill="none" stroke="#4C5666" stroke-width="0.88" stroke-opacity="0.72"/>
+        <path d="M 1062 186 C 1077 172, 1088 159, 1098 147" fill="none" stroke="#4C5666" stroke-width="0.75" stroke-opacity="0.58" stroke-dasharray="1.8 2.6"/>
+
+        <!-- MLF Flexible & Rigid Graphical Binding Arcs (dashed gold geodesics: ∀ quantification & instance bound ≥) -->
+        <path d="M 918 98 C 894 136, 904 184, 928 216" fill="none" stroke="#8A6940" stroke-width="1.05" stroke-dasharray="3 3.5" stroke-opacity="0.92"/>
+        <path d="M 928 216 C 904 206, 886 194, 876 180" fill="none" stroke="#8A6940" stroke-width="0.95" stroke-dasharray="2.2 3.2" stroke-opacity="0.88"/>
+        <path d="M 876 180 C 916 208, 938 238, 946 270" fill="none" stroke="#8A6940" stroke-width="0.9" stroke-dasharray="2.5 3.5" stroke-opacity="0.78"/>
+        <path d="M 918 98 C 984 106, 1035 140, 1062 186" fill="none" stroke="#8A6940" stroke-width="0.78" stroke-dasharray="2 4" stroke-opacity="0.54"/>
+
+        <!-- Vertices: Astrolabe Binder Rings & Shared Polymorphic Nodes -->
+        <circle cx="918" cy="98" r="5.4" fill="#FFFFFF" stroke="#8A6940" stroke-width="1.15"/>
+        <circle cx="918" cy="98" r="2.0" fill="#8A6940"/>
+
+        <circle cx="876" cy="180" r="4.5" fill="#FFFFFF" stroke="#8A6940" stroke-width="1.05"/>
+        <circle cx="876" cy="180" r="1.6" fill="#8A6940"/>
+
+        <circle cx="976" cy="150" r="3.5" fill="#FFFFFF" stroke="#4C5666" stroke-width="1.05"/>
+
+        <!-- Shared Polymorphic Node α — double halo signifying principal DAG sharing -->
+        <circle cx="928" cy="216" r="6.2" fill="#FFFFFF" stroke="#8A6940" stroke-width="0.85" stroke-opacity="0.68"/>
+        <circle cx="928" cy="216" r="3.1" fill="#8A6940"/>
+
+        <circle cx="884" cy="244" r="3.2" fill="#FFFFFF" stroke="#4C5666" stroke-width="1.0"/>
+        <circle cx="946" cy="270" r="2.8" fill="#4C5666"/>
+
+        <circle cx="1062" cy="186" r="3.8" fill="#FFFFFF" stroke="#8A6940" stroke-width="1.0"/>
+        <circle cx="1062" cy="186" r="1.4" fill="#8A6940"/>
+        <circle cx="1098" cy="147" r="2.2" fill="#8A6940"/>
+
+        <!-- Mathematical Annotations Placed in Clear Open Umbra Space (Vector Operators for OS-Independent Crispness) -->
+        <text x="927" y="93" fill="#353D4A" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="12" opacity="0.94">∀</text>
+        <text x="859" y="183" fill="#353D4A" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="11.5" opacity="0.92">∀</text>
+
+        <!-- Custom razor-sharp vector ≥ operator at (891, 152) -->
+        <g transform="translate(891, 152)" stroke="#8A6940" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.94">
+          <path d="M 0 -3.5 L 5.2 -0.8 L 0 1.9"/>
+          <line x1="0" y1="4.2" x2="5.2" y2="4.2"/>
+        </g>
+
+        <!-- Custom razor-sharp vector → constructor label at (985, 145) -->
+        <g transform="translate(985, 145)" stroke="#4C5666" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+          <line x1="0" y1="0" x2="8.5" y2="0"/>
+          <path d="M 5.8 -2.4 L 8.8 0 L 5.8 2.4"/>
+        </g>
+
+        <text x="939" y="223" fill="#353D4A" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-style="italic" font-size="13" opacity="0.95">α</text>
+        <text x="954" y="275" fill="#353D4A" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-style="italic" font-size="12" opacity="0.90">β</text>
+        <text x="1069" y="198" fill="#353D4A" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-style="italic" font-size="12.5" opacity="0.88">λ</text>
+        </g>
+        <g clip-path="url(#lunar-disc-clip)">
+        <!-- Structural DAG edges (solid calligraphic geodesics: spine & principal graph sharing) -->
+        <path d="M 918 98 C 946 114, 964 130, 976 150" fill="none" stroke="#CBD5E4" stroke-width="1.0" stroke-opacity="0.84"/>
+        <path d="M 976 150 C 962 176, 945 198, 928 216" fill="none" stroke="#CBD5E4" stroke-width="1.0" stroke-opacity="0.86"/>
+        <path d="M 976 150 C 980 186, 956 208, 928 216" fill="none" stroke="#CBD5E4" stroke-width="0.88" stroke-opacity="0.64"/>
+        <path d="M 876 180 C 874 202, 878 225, 884 244" fill="none" stroke="#CBD5E4" stroke-width="0.95" stroke-opacity="0.82"/>
+        <path d="M 884 244 C 902 260, 924 266, 946 270" fill="none" stroke="#CBD5E4" stroke-width="0.92" stroke-opacity="0.82"/>
+        <path d="M 884 244 C 910 248, 930 256, 946 270" fill="none" stroke="#CBD5E4" stroke-width="0.85" stroke-opacity="0.58"/>
+        <!-- Reification trajectory emerging past the lunar limb along the ecliptic -->
+        <path d="M 976 150 C 1006 161, 1035 174, 1062 186" fill="none" stroke="#CBD5E4" stroke-width="0.88" stroke-opacity="0.72"/>
+        <path d="M 1062 186 C 1077 172, 1088 159, 1098 147" fill="none" stroke="#CBD5E4" stroke-width="0.75" stroke-opacity="0.58" stroke-dasharray="1.8 2.6"/>
+
+        <!-- MLF Flexible & Rigid Graphical Binding Arcs (dashed gold geodesics: ∀ quantification & instance bound ≥) -->
+        <path d="M 918 98 C 894 136, 904 184, 928 216" fill="none" stroke="#E8D2A8" stroke-width="1.05" stroke-dasharray="3 3.5" stroke-opacity="0.92"/>
+        <path d="M 928 216 C 904 206, 886 194, 876 180" fill="none" stroke="#E8D2A8" stroke-width="0.95" stroke-dasharray="2.2 3.2" stroke-opacity="0.88"/>
+        <path d="M 876 180 C 916 208, 938 238, 946 270" fill="none" stroke="#E8D2A8" stroke-width="0.9" stroke-dasharray="2.5 3.5" stroke-opacity="0.78"/>
+        <path d="M 918 98 C 984 106, 1035 140, 1062 186" fill="none" stroke="#E8D2A8" stroke-width="0.78" stroke-dasharray="2 4" stroke-opacity="0.54"/>
+
+        <!-- Vertices: Astrolabe Binder Rings & Shared Polymorphic Nodes -->
+        <circle cx="918" cy="98" r="5.4" fill="#1E242E" stroke="#E8D2A8" stroke-width="1.15"/>
+        <circle cx="918" cy="98" r="2.0" fill="#E8D2A8"/>
+
+        <circle cx="876" cy="180" r="4.5" fill="#1E242E" stroke="#E8D2A8" stroke-width="1.05"/>
+        <circle cx="876" cy="180" r="1.6" fill="#E8D2A8"/>
+
+        <circle cx="976" cy="150" r="3.5" fill="#1E242E" stroke="#CBD5E4" stroke-width="1.05"/>
+
+        <!-- Shared Polymorphic Node α — double halo signifying principal DAG sharing -->
+        <circle cx="928" cy="216" r="6.2" fill="#1E242E" stroke="#E8D2A8" stroke-width="0.85" stroke-opacity="0.68"/>
+        <circle cx="928" cy="216" r="3.1" fill="#E8D2A8"/>
+
+        <circle cx="884" cy="244" r="3.2" fill="#1E242E" stroke="#CBD5E4" stroke-width="1.0"/>
+        <circle cx="946" cy="270" r="2.8" fill="#CBD5E4"/>
+
+        <circle cx="1062" cy="186" r="3.8" fill="#1E242E" stroke="#E8D2A8" stroke-width="1.0"/>
+        <circle cx="1062" cy="186" r="1.4" fill="#E8D2A8"/>
+        <circle cx="1098" cy="147" r="2.2" fill="#E8D2A8"/>
+
+        <!-- Mathematical Annotations Placed in Clear Open Umbra Space (Vector Operators for OS-Independent Crispness) -->
+        <text x="927" y="93" fill="#F8F2E6" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="12" opacity="0.94">∀</text>
+        <text x="859" y="183" fill="#F8F2E6" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="11.5" opacity="0.92">∀</text>
+
+        <!-- Custom razor-sharp vector ≥ operator at (891, 152) -->
+        <g transform="translate(891, 152)" stroke="#E8D2A8" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.94">
+          <path d="M 0 -3.5 L 5.2 -0.8 L 0 1.9"/>
+          <line x1="0" y1="4.2" x2="5.2" y2="4.2"/>
+        </g>
+
+        <!-- Custom razor-sharp vector → constructor label at (985, 145) -->
+        <g transform="translate(985, 145)" stroke="#CBD5E4" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+          <line x1="0" y1="0" x2="8.5" y2="0"/>
+          <path d="M 5.8 -2.4 L 8.8 0 L 5.8 2.4"/>
+        </g>
+
+        <text x="939" y="223" fill="#F8F2E6" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-style="italic" font-size="13" opacity="0.95">α</text>
+        <text x="954" y="275" fill="#F8F2E6" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-style="italic" font-size="12" opacity="0.90">β</text>
+        <text x="1069" y="198" fill="#F8F2E6" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-style="italic" font-size="12.5" opacity="0.88">λ</text>
+        </g>
+        
+
+  <!-- Nocturnal Water Reflections Beneath the Moon -->
+  <g>
+    <line x1="870" y1="313" x2="946" y2="313" stroke="#8B6B43" stroke-width="1.1" stroke-opacity="0.450" stroke-linecap="round"/>
+    <line x1="953.5" y1="313" x2="957.5" y2="313" stroke="#8B6B43" stroke-width="0.88" stroke-opacity="0.279" stroke-linecap="round"/>
+    <line x1="876.5" y1="318" x2="928.5" y2="318" stroke="#5B6677" stroke-width="0.78" stroke-opacity="0.288" stroke-linecap="round"/>
+    <line x1="881" y1="323" x2="943" y2="323" stroke="#8B6B43" stroke-width="0.92" stroke-opacity="0.360" stroke-linecap="round"/>
+    <line x1="950.5" y1="323" x2="954.5" y2="323" stroke="#8B6B43" stroke-width="0.74" stroke-opacity="0.223" stroke-linecap="round"/>
+    <line x1="885" y1="328" x2="925" y2="328" stroke="#5B6677" stroke-width="0.72" stroke-opacity="0.243" stroke-linecap="round"/>
+    <line x1="887" y1="333" x2="933" y2="333" stroke="#8B6B43" stroke-width="0.82" stroke-opacity="0.288" stroke-linecap="round"/>
+    <line x1="940.5" y1="333" x2="944.5" y2="333" stroke="#8B6B43" stroke-width="0.66" stroke-opacity="0.179" stroke-linecap="round"/>
+    <line x1="890" y1="338" x2="919" y2="338" stroke="#5B6677" stroke-width="0.68" stroke-opacity="0.207" stroke-linecap="round"/>
+    <line x1="893" y1="343" x2="926" y2="343" stroke="#8B6B43" stroke-width="0.72" stroke-opacity="0.225" stroke-linecap="round"/>
+    <line x1="933.5" y1="343" x2="937.5" y2="343" stroke="#8B6B43" stroke-width="0.58" stroke-opacity="0.140" stroke-linecap="round"/>
+    <line x1="896.5" y1="348" x2="916.5" y2="348" stroke="#5B6677" stroke-width="0.62" stroke-opacity="0.171" stroke-linecap="round"/>
+    <line x1="902.5" y1="353" x2="916.5" y2="353" stroke="#8B6B43" stroke-width="0.58" stroke-opacity="0.144" stroke-linecap="round"/>
+    <line x1="904" y1="358" x2="912" y2="358" stroke="#5B6677" stroke-width="0.52" stroke-opacity="0.108" stroke-linecap="round"/>
+  </g>
+
+  <!-- Quiet Compiler Reification Axis Beneath Waterline (crisp vector arrows, zero boxes) -->
+  <g transform="translate(908, 378)">
+    <text x="-84" y="0" text-anchor="middle" fill="#5F6B7C" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="2.0" opacity="0.88">eMLF</text>
+    <line x1="-54" y1="-3.2" x2="-28" y2="-3.2" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.65"/>
+    <path d="M -31.5 -5.6 L -27.5 -3.2 L -31.5 -0.8" fill="none" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="0" y="0" text-anchor="middle" fill="#5F6B7C" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="2.0" opacity="0.88">xMLF</text>
+    <line x1="28" y1="-3.2" x2="54" y2="-3.2" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.65"/>
+    <path d="M 50.5 -5.6 L 54.5 -3.2 L 50.5 -0.8" fill="none" stroke="#8B6B43" stroke-width="0.75" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="84" y="0" text-anchor="middle" fill="#5F6B7C" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="2.0" opacity="0.88">LLVM</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- II. CLASSICAL EDITORIAL BOOK-COVER TYPOGRAPHY                         -->
+  <!-- ===================================================================== -->
+
+  <!-- Top Rubric -->
+  <g transform="translate(68, 92)">
+    <line x1="0" y1="-4" x2="28" y2="-4" stroke="#8B6B43" stroke-width="1.0" stroke-opacity="0.82"/>
+    <text x="40" y="0" fill="#85663F" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="11" letter-spacing="3.2">
+      COMPILERS &#183; TYPE THEORY &#183; LANGUAGE TOOLING
+    </text>
+  </g>
+
+  <!-- Primary Persona Wordmark -->
+  <text x="66" y="172" fill="#15181E" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="74" font-weight="400" letter-spacing="-0.8">
+    soulomoon
+  </text>
+
+  <!-- Concise Editorial Identity Prose (zero commit/PR counts, pure role & intention) -->
+  <text x="68" y="224" fill="#4D5664" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="17" letter-spacing="0.15">
+    Contributor to <tspan fill="#161A22">GHC</tspan> &#183; Collaborator on <tspan fill="#161A22">Haskell Language Server</tspan>.
+  </text>
+  <text x="68" y="252" fill="#4D5664" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="17" letter-spacing="0.15">
+    Bringing graphical polymorphism (<tspan fill="#161A22">MLF</tspan>) from type theory to native code.
+  </text>
+
+  <!-- Subtle Hairline Divider with Lunar Syzygy Point -->
+  <g transform="translate(68, 288)">
+    <line x1="0" y1="0" x2="44" y2="0" stroke="#8B6B43" stroke-width="0.85" stroke-opacity="0.65"/>
+    <circle cx="53" cy="0" r="1.8" fill="none" stroke="#8B6B43" stroke-width="0.85" stroke-opacity="0.75"/>
+    <line x1="62" y1="0" x2="82" y2="0" stroke="#8B6B43" stroke-width="0.85" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- Personal Signature Epigraph -->
+  <text x="68" y="324" fill="#685338" font-family="'Baskerville', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic" font-size="17" letter-spacing="0.2">
+    &#8220;I might be dying, but I love the abstraction of the world.&#8221;
+  </text>
 </svg>
