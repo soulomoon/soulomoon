@@ -1,133 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="236" viewBox="0 0 860 236" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="248" viewBox="0 0 860 248" fill="none">
   <defs>
-    <radialGradient id="g1-dark" cx="82%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    <!-- Soft atmospheric halo behind moon (subtle, painterly, not neon) -->
+    <radialGradient id="lunar-halo-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8be8b" stop-opacity="0.20"/>
+      <stop offset="58%" stop-color="#d8be8b" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#d8be8b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g2-dark" cx="65%" cy="85%" r="42%">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots-dark" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#1f2937" opacity="0.65"/>
-    </pattern>
-    <linearGradient id="accent-line-dark" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="55%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#34d399"/>
+
+    <!-- Moon surface gradient for sculptural depth -->
+    <linearGradient id="moon-grad-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ece2cc" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#d8be8b" stop-opacity="0.88"/>
     </linearGradient>
-    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#60a5fa"/>
-    </marker>
-    <marker id="arrow-muted-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
-    </marker>
+
+    <!-- Mask to carve a razor-sharp geometric crescent moon -->
+    <mask id="crescent-mask-dark">
+      <rect x="0" y="0" width="860" height="248" fill="white"/>
+      <circle cx="716" cy="106" r="36" fill="black"/>
+    </mask>
+
+    <!-- Horizontal fade rule -->
+    <linearGradient id="rule-fade-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d8be8b" stop-opacity="0.75"/>
+      <stop offset="35%" stop-color="#2a2f3a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2a2f3a" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="top-fade-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a2f3a" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#2a2f3a" stop-opacity="0.9"/>
+      <stop offset="82%" stop-color="#2a2f3a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2a2f3a" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <!-- Outer container -->
-  <rect x="1" y="1" width="858" height="234" rx="14" fill="#131922" stroke="#283244" stroke-width="1.2"/>
-  <rect x="1" y="1" width="858" height="234" rx="14" fill="url(#dots-dark)"/>
-  <rect x="1" y="1" width="858" height="234" rx="14" fill="url(#g1-dark)"/>
-  <rect x="1" y="1" width="858" height="234" rx="14" fill="url(#g2-dark)"/>
+  <!-- Subtle editorial top & bottom hairlines (no box!) -->
+  <line x1="12" y1="8" x2="848" y2="8" stroke="url(#top-fade-dark)" stroke-width="0.9"/>
+  <line x1="12" y1="240" x2="848" y2="240" stroke="url(#top-fade-dark)" stroke-width="0.9"/>
 
-  <!-- Top accent hairline -->
-  <rect x="28" y="1" width="180" height="2.5" rx="1.25" fill="url(#accent-line-dark)"/>
+  <!-- RIGHT SIDE: Celestial Astrolabe × Mathematical Engraving -->
+  <g>
+    <!-- Soft lunar aura -->
+    <circle cx="696" cy="118" r="102" fill="url(#lunar-halo-dark)"/>
 
-  <!-- Left column: Identity -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <!-- Eyebrow -->
-    <text x="34" y="42" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#60a5fa">λ  COMPILER · TYPE SYSTEMS · LANGUAGE TOOLING</text>
+    <!-- Concentric celestial orbits -->
+    <circle cx="696" cy="118" r="88" stroke="#272c36" stroke-width="0.9"/>
+    <circle cx="696" cy="118" r="68" stroke="#3b3f4a" stroke-width="0.9" stroke-dasharray="2.5 5"/>
+    <ellipse cx="696" cy="118" rx="108" ry="38" transform="rotate(-21 696 118)" stroke="#3b3f4a" stroke-width="0.85"/>
+    <ellipse cx="696" cy="118" rx="84" ry="23" transform="rotate(28 696 118)" stroke="#272c36" stroke-width="0.85" stroke-dasharray="3 4"/>
 
-    <!-- Main Name -->
-    <text x="34" y="84" font-size="35" font-weight="750" letter-spacing="-0.6" fill="#f8fafc">soulomoon</text>
+    <!-- Fine meridian crosshair lines -->
+    <line x1="696" y1="22" x2="696" y2="210" stroke="#272c36" stroke-width="0.7"/>
+    <line x1="574" y1="118" x2="818" y2="118" stroke="#272c36" stroke-width="0.7"/>
 
-    <!-- Tagline -->
-    <text x="34" y="114" font-size="13.8" font-weight="450" fill="#94a3b8">Pre-AI peer-reviewed craft across GHC &amp; Haskell Language Server.</text>
-    <text x="34" y="136" font-size="13.8" font-weight="450" fill="#94a3b8">Post-AI high-leverage engineering on self-hosting compilers.</text>
+    <!-- Subtle triangular geometric abstraction (type-graph chord inscribed in orbit) -->
+    <path d="M 696 50 L 634 150 L 758 150 Z" stroke="#948468" stroke-width="0.75" stroke-opacity="0.55" fill="none"/>
+    <path d="M 634 150 Q 696 176 758 150" stroke="#d8be8b" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.7" fill="none"/>
 
-    <!-- Metric Pills -->
-    <g font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">
-      <!-- Pill 1 -->
-      <rect x="34" y="160" width="136" height="28" rx="7" fill="#172030" stroke="#2b3b54" stroke-width="1"/>
-      <circle cx="48" cy="174" r="3.4" fill="#60a5fa"/>
-      <text x="58" y="177.5" fill="#cbd5e1">GHC · 11 commits</text>
+    <!-- Crescent moon -->
+    <circle cx="696" cy="116" r="40" fill="url(#moon-grad-dark)" mask="url(#crescent-mask-dark)"/>
 
-      <!-- Pill 2 -->
-      <rect x="179" y="160" width="192" height="28" rx="7" fill="#172030" stroke="#2b3b54" stroke-width="1"/>
-      <circle cx="193" cy="174" r="3.4" fill="#34d399"/>
-      <text x="203" y="177.5" fill="#cbd5e1">HLS Collaborator · 82 PRs</text>
+    <!-- Sculpted editorial Lambda glyph emerging gently inside the crescent shadow -->
+    <text x="714" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="35" font-weight="400" fill="#d8be8b" opacity="0.92">λ</text>
 
-      <!-- Pill 3 -->
-      <rect x="380" y="160" width="144" height="28" rx="7" fill="#172030" stroke="#2b3b54" stroke-width="1"/>
-      <circle cx="394" cy="174" r="3.4" fill="#a78bfa"/>
-      <text x="404" y="177.5" fill="#cbd5e1">MLF → xMLF → LLVM</text>
-    </g>
+    <!-- Orbital mathematical vertices (tiny engraved dots + symbols, zero boxes) -->
+    <circle cx="696" cy="50" r="2.5" fill="#d8be8b"/>
+    <text x="696" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#a6a29a">∀</text>
 
-    <!-- Subtle footer line -->
-    <text x="34" y="212" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#64748b">Haskell / MLF / LLVM / C11  ·  GHC · HLS · lsp · hnix · hie-bios</text>
+    <circle cx="634" cy="150" r="2.2" fill="#948468"/>
+    <text x="622" y="160" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.5" fill="#a6a29a">α</text>
+
+    <circle cx="758" cy="150" r="2.2" fill="#948468"/>
+    <text x="770" y="160" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.5" fill="#a6a29a">β</text>
+
+    <!-- Small satellite moon on outer orbit -->
+    <circle cx="784" cy="84" r="3.9" fill="#0d1117" stroke="#d8be8b" stroke-width="1.1"/>
+    <circle cx="604" cy="92" r="2.1" fill="#e8d5ae" opacity="0.8"/>
+
+    <!-- Engraved 4-point starlight glints -->
+    <path d="M 756 44 L 757.5 49.2 L 762.8 50.8 L 757.5 52.3 L 756 57.5 L 754.5 52.3 L 749.2 50.8 L 754.5 49.2 Z" fill="#e8d5ae" opacity="0.85"/>
+    <path d="M 602 168 L 603 171.3 L 606.3 172.3 L 603 173.3 L 602 176.5 L 601 173.3 L 597.8 172.3 L 601 171.3 Z" fill="#e8d5ae" opacity="0.65"/>
+    <circle cx="802" cy="144" r="1.2" fill="#e8d5ae" opacity="0.7"/>
+    <circle cx="628" cy="52" r="1.2" fill="#e8d5ae" opacity="0.6"/>
+
+    <!-- Tiny astronomical plate caption cleanly below outer orbit -->
+    <text x="696" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" letter-spacing="2.2" fill="#6d6b66">eMLF  →  xMLF  →  LLVM</text>
   </g>
 
-  <!-- Right column: Stylized Graphical Type / Compiler Pipeline Diagram -->
+  <!-- LEFT SIDE: Swiss Editorial Typography (zero boxes) -->
   <g>
-    <!-- Subtle inner panel -->
-    <rect x="540" y="24" width="292" height="188" rx="11" fill="#0d1117" fill-opacity="0.58" stroke="#283244" stroke-width="1"/>
+    <!-- Small roman/mono plate index -->
+    <text x="24" y="42" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="2.4" fill="#d8be8b">NO. 01  ·  COMPILERS &amp; TYPE SYSTEMS</text>
 
-    <!-- Header bar inside diagram -->
-    <text x="556" y="45" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="600" letter-spacing="0.8" fill="#64748b">TYPE GRAPH &amp; PIPELINE</text>
-    <rect x="752" y="33" width="66" height="17" rx="4" fill="#1e293b"/>
-    <text x="785" y="45" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#93c5fd">∀α≥τ. σ</text>
+    <!-- Sculpted serif display wordmark -->
+    <text x="22" y="98" font-family="Georgia, 'Didot', 'Baskerville', 'Times New Roman', serif" font-size="52" font-weight="400" letter-spacing="-0.8" fill="#f3efe6">soulomoon</text>
 
-    <!-- Upper graph: MLF graphical polymorphism motif -->
-    <!-- Edges (binding / structure edges) -->
-    <line x1="686" y1="68" x2="626" y2="104" stroke="#60a5fa" stroke-width="1.5"/>
-    <line x1="686" y1="68" x2="746" y2="104" stroke="#60a5fa" stroke-width="1.5"/>
-    <path d="M 626 104 Q 686 124 746 104" stroke="#a78bfa" stroke-width="1.35" stroke-dasharray="4 3" fill="none"/>
-    <line x1="626" y1="104" x2="594" y2="132" stroke="#475569" stroke-width="1.25"/>
-    <line x1="626" y1="104" x2="656" y2="132" stroke="#475569" stroke-width="1.25"/>
-    <line x1="746" y1="104" x2="716" y2="132" stroke="#475569" stroke-width="1.25"/>
-    <line x1="746" y1="104" x2="778" y2="132" stroke="#475569" stroke-width="1.25"/>
+    <!-- Delicate accent hairline -->
+    <line x1="24" y1="115" x2="360" y2="115" stroke="url(#rule-fade-dark)" stroke-width="1"/>
 
-    <!-- Graph nodes -->
-    <!-- Root ∀ node -->
-    <circle cx="686" cy="68" r="13" fill="#162033" stroke="#60a5fa" stroke-width="1.8"/>
-    <text x="686" y="72.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#e2e8f0">∀</text>
+    <!-- Editorial two-line statement -->
+    <text x="24" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="400" fill="#a6a29a">Pre-AI peer-reviewed craft across GHC &amp; Haskell Language Server.</text>
+    <text x="24" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="400" fill="#a6a29a">Post-AI high-leverage engineering on self-hosting compilers.</text>
 
-    <!-- Mid → nodes -->
-    <circle cx="626" cy="104" r="12" fill="#162033" stroke="#a78bfa" stroke-width="1.6"/>
-    <text x="626" y="108" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">→</text>
+    <!-- Clean typographic metrics line (no boxes, pure editorial rhythm) -->
+    <text x="24" y="196" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" letter-spacing="0.4" fill="#f3efe6">GHC <tspan fill="#6d6b66">11 commits</tspan><tspan fill="#d8be8b">   /   </tspan>HLS Collaborator <tspan fill="#6d6b66">82 PRs</tspan><tspan fill="#d8be8b">   /   </tspan>mlf-lang/mlf</text>
 
-    <circle cx="746" cy="104" r="12" fill="#162033" stroke="#a78bfa" stroke-width="1.6"/>
-    <text x="746" y="108" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">→</text>
-
-    <!-- Leaf type vars -->
-    <circle cx="594" cy="132" r="9.5" fill="#162033" stroke="#283244" stroke-width="1.3"/>
-    <text x="594" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8">α</text>
-
-    <circle cx="656" cy="132" r="9.5" fill="#162033" stroke="#283244" stroke-width="1.3"/>
-    <text x="656" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8">β</text>
-
-    <circle cx="716" cy="132" r="9.5" fill="#162033" stroke="#283244" stroke-width="1.3"/>
-    <text x="716" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8">β</text>
-
-    <circle cx="778" cy="132" r="9.5" fill="#162033" stroke="#34d399" stroke-width="1.4"/>
-    <text x="778" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#e2e8f0">α</text>
-
-    <!-- Bottom compilation pipeline strip -->
-    <line x1="556" y1="156" x2="816" y2="156" stroke="#283244" stroke-width="1"/>
-
-    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700">
-      <rect x="556" y="168" width="66" height="28" rx="6" fill="#162033" stroke="#60a5fa" stroke-width="1.4"/>
-      <text x="589" y="186" text-anchor="middle" fill="#e2e8f0">eMLF</text>
-
-      <line x1="626" y1="182" x2="649" y2="182" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
-
-      <rect x="653" y="168" width="66" height="28" rx="6" fill="#162033" stroke="#a78bfa" stroke-width="1.4"/>
-      <text x="686" y="186" text-anchor="middle" fill="#e2e8f0">xMLF</text>
-
-      <line x1="723" y1="182" x2="746" y2="182" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
-
-      <rect x="750" y="168" width="66" height="28" rx="6" fill="#162033" stroke="#34d399" stroke-width="1.4"/>
-      <text x="783" y="186" text-anchor="middle" fill="#e2e8f0">LLVM</text>
-    </g>
+    <!-- Whisper-quiet italic serif signature quote -->
+    <text x="24" y="222" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.5" fill="#6d6b66">“I might be dying, but I love the abstraction of the world.”</text>
   </g>
 </svg>
