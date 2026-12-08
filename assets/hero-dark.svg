@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="236" viewBox="0 0 860 236" fill="none">
+  <defs>
+    <radialGradient id="g1-dark" cx="82%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2-dark" cx="65%" cy="85%" r="42%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-dark" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1f2937" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="accent-line-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrow-muted-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="1" y="1" width="858" height="234" rx="14" fill="#131922" stroke="#283244" stroke-width="1.2"/>
+  <rect x="1" y="1" width="858" height="234" rx="14" fill="url(#dots-dark)"/>
+  <rect x="1" y="1" width="858" height="234" rx="14" fill="url(#g1-dark)"/>
+  <rect x="1" y="1" width="858" height="234" rx="14" fill="url(#g2-dark)"/>
+
+  <!-- Top accent hairline -->
+  <rect x="28" y="1" width="180" height="2.5" rx="1.25" fill="url(#accent-line-dark)"/>
+
+  <!-- Left column: Identity -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Eyebrow -->
+    <text x="34" y="42" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#60a5fa">λ  COMPILER · TYPE SYSTEMS · LANGUAGE TOOLING</text>
+
+    <!-- Main Name -->
+    <text x="34" y="84" font-size="33" font-weight="750" letter-spacing="-0.6" fill="#f8fafc">Weiyao Feng</text>
+    <text x="242" y="84" font-size="22" font-weight="500" fill="#64748b">(Patrick)</text>
+
+    <!-- Tagline -->
+    <text x="34" y="114" font-size="13.8" font-weight="450" fill="#94a3b8">Pre-AI peer-reviewed craft across GHC &amp; Haskell Language Server.</text>
+    <text x="34" y="136" font-size="13.8" font-weight="450" fill="#94a3b8">Post-AI high-leverage engineering on self-hosting compilers.</text>
+
+    <!-- Metric Pills -->
+    <g font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.4" font-weight="600">
+      <!-- Pill 1 -->
+      <rect x="34" y="160" width="136" height="28" rx="7" fill="#172030" stroke="#2b3b54" stroke-width="1"/>
+      <circle cx="48" cy="174" r="3.4" fill="#60a5fa"/>
+      <text x="58" y="177.5" fill="#cbd5e1">GHC · 11 commits</text>
+
+      <!-- Pill 2 -->
+      <rect x="179" y="160" width="192" height="28" rx="7" fill="#172030" stroke="#2b3b54" stroke-width="1"/>
+      <circle cx="193" cy="174" r="3.4" fill="#34d399"/>
+      <text x="203" y="177.5" fill="#cbd5e1">HLS Collaborator · 82 PRs</text>
+
+      <!-- Pill 3 -->
+      <rect x="380" y="160" width="144" height="28" rx="7" fill="#172030" stroke="#2b3b54" stroke-width="1"/>
+      <circle cx="394" cy="174" r="3.4" fill="#a78bfa"/>
+      <text x="404" y="177.5" fill="#cbd5e1">MLF → xMLF → LLVM</text>
+    </g>
+
+    <!-- Subtle footer line -->
+    <text x="34" y="212" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#64748b">@soulomoon  ·  Haskell / MLF / LLVM / C11  ·  GHC · HLS · lsp · hnix</text>
+  </g>
+
+  <!-- Right column: Stylized Graphical Type / Compiler Pipeline Diagram -->
+  <g>
+    <!-- Subtle inner panel -->
+    <rect x="540" y="24" width="292" height="188" rx="11" fill="#0d1117" fill-opacity="0.58" stroke="#283244" stroke-width="1"/>
+
+    <!-- Header bar inside diagram -->
+    <text x="556" y="45" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="600" letter-spacing="0.8" fill="#64748b">TYPE GRAPH &amp; PIPELINE</text>
+    <rect x="752" y="33" width="66" height="17" rx="4" fill="#1e293b"/>
+    <text x="785" y="45" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#93c5fd">∀α≥τ. σ</text>
+
+    <!-- Upper graph: MLF graphical polymorphism motif -->
+    <!-- Edges (binding / structure edges) -->
+    <line x1="686" y1="68" x2="626" y2="104" stroke="#60a5fa" stroke-width="1.5"/>
+    <line x1="686" y1="68" x2="746" y2="104" stroke="#60a5fa" stroke-width="1.5"/>
+    <path d="M 626 104 Q 686 124 746 104" stroke="#a78bfa" stroke-width="1.35" stroke-dasharray="4 3" fill="none"/>
+    <line x1="626" y1="104" x2="594" y2="132" stroke="#475569" stroke-width="1.25"/>
+    <line x1="626" y1="104" x2="656" y2="132" stroke="#475569" stroke-width="1.25"/>
+    <line x1="746" y1="104" x2="716" y2="132" stroke="#475569" stroke-width="1.25"/>
+    <line x1="746" y1="104" x2="778" y2="132" stroke="#475569" stroke-width="1.25"/>
+
+    <!-- Graph nodes -->
+    <!-- Root ∀ node -->
+    <circle cx="686" cy="68" r="13" fill="#162033" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="686" y="72.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#e2e8f0">∀</text>
+
+    <!-- Mid → nodes -->
+    <circle cx="626" cy="104" r="12" fill="#162033" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="626" y="108" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">→</text>
+
+    <circle cx="746" cy="104" r="12" fill="#162033" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="746" y="108" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">→</text>
+
+    <!-- Leaf type vars -->
+    <circle cx="594" cy="132" r="9.5" fill="#162033" stroke="#283244" stroke-width="1.3"/>
+    <text x="594" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8">α</text>
+
+    <circle cx="656" cy="132" r="9.5" fill="#162033" stroke="#283244" stroke-width="1.3"/>
+    <text x="656" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8">β</text>
+
+    <circle cx="716" cy="132" r="9.5" fill="#162033" stroke="#283244" stroke-width="1.3"/>
+    <text x="716" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8">β</text>
+
+    <circle cx="778" cy="132" r="9.5" fill="#162033" stroke="#34d399" stroke-width="1.4"/>
+    <text x="778" y="135.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#e2e8f0">α</text>
+
+    <!-- Bottom compilation pipeline strip -->
+    <line x1="556" y1="156" x2="816" y2="156" stroke="#283244" stroke-width="1"/>
+
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700">
+      <rect x="556" y="168" width="66" height="28" rx="6" fill="#162033" stroke="#60a5fa" stroke-width="1.4"/>
+      <text x="589" y="186" text-anchor="middle" fill="#e2e8f0">eMLF</text>
+
+      <line x1="626" y1="182" x2="649" y2="182" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+      <rect x="653" y="168" width="66" height="28" rx="6" fill="#162033" stroke="#a78bfa" stroke-width="1.4"/>
+      <text x="686" y="186" text-anchor="middle" fill="#e2e8f0">xMLF</text>
+
+      <line x1="723" y1="182" x2="746" y2="182" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+      <rect x="750" y="168" width="66" height="28" rx="6" fill="#162033" stroke="#34d399" stroke-width="1.4"/>
+      <text x="783" y="186" text-anchor="middle" fill="#e2e8f0">LLVM</text>
+    </g>
+  </g>
+</svg>
