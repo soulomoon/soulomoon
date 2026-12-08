@@ -39,8 +39,7 @@
     <text x="34" y="42" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#1d4ed8">λ  COMPILER · TYPE SYSTEMS · LANGUAGE TOOLING</text>
 
     <!-- Main Name -->
-    <text x="34" y="84" font-size="33" font-weight="750" letter-spacing="-0.6" fill="#0f172a">Weiyao Feng</text>
-    <text x="242" y="84" font-size="22" font-weight="500" fill="#64748b">(Patrick)</text>
+    <text x="34" y="84" font-size="35" font-weight="750" letter-spacing="-0.6" fill="#0f172a">soulomoon</text>
 
     <!-- Tagline -->
     <text x="34" y="114" font-size="13.8" font-weight="450" fill="#475569">Pre-AI peer-reviewed craft across GHC &amp; Haskell Language Server.</text>
@@ -65,7 +64,7 @@
     </g>
 
     <!-- Subtle footer line -->
-    <text x="34" y="212" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#64748b">@soulomoon  ·  Haskell / MLF / LLVM / C11  ·  GHC · HLS · lsp · hnix</text>
+    <text x="34" y="212" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#64748b">Haskell / MLF / LLVM / C11  ·  GHC · HLS · lsp · hnix · hie-bios</text>
   </g>
 
   <!-- Right column: Stylized Graphical Type / Compiler Pipeline Diagram -->
